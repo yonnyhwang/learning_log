@@ -1,0 +1,22 @@
+<p>
+  <a href="{% url 'learning_logs:index' %}">Learning Log</a> -
+  <a href="{% url 'learning_logs:topics' %}">Topics</a> -
+  {% if user.is_authenticated %}
+    <span style="white-space: nowrap; display: inline-block;">
+      Hello, {{ user.username }}.
+      <a href="#" 
+         onclick="document.getElementById('logout-form').submit(); return false;"
+         style="color: blue; text-decoration: underline; cursor: pointer; margin-left: 4px;">
+        Log out
+      </a>
+      <form id="logout-form" action="{% url 'users:logout' %}" method="post" style="display: none;">
+        {% csrf_token %}
+      </form>
+    </span>
+  {% else %}
+    <a href="{% url 'users:register' %}">Register</a> - 
+    <a href="{% url 'users:login' %}">Log in</a>
+  {% endif %}
+</p>
+
+{% block content %}{% endblock content %}
